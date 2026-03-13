@@ -1,0 +1,7 @@
+year,revenue,net_income,shareholders_equity,total_debt,depreciation,depletion,amortization,capital_expenditure,current_assets,current_liabilities,gross_profit,operating_income,dividends_paid,share_repurchases,market_cap
+2019,1000,150,900,180,22,0,8,40,330,150,520,210,30,10,2800
+2020,1080,162,980,185,24,0,8,45,355,160,565,226,32,12,3400
+2021,1195,182,1085,190,25,0,9,50,382,169,635,252,35,15,4300
+2022,1310,205,1190,195,27,0,9,55,410,178,700,279,38,18,5200
+2023,1470,231,1315,210,28,0,10,62,445,190,795,320,42,20,6550
+2024,1655,262,1465,220,30,0,11,68,482,205,900,360,48,24,8100

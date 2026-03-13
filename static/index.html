@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>巴菲特风格长期投资评估台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="loading-overlay" class="loading-overlay hidden" aria-hidden="true">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <div id="loading-text">正在评估财务数据...</div>
+    </div>
+  </div>
+  <div class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Buffett-Style Long-Term Investing</div>
+        <h1>长期持有评估台</h1>
+        <p>支持两种入口：上传本地 JSON/CSV 财务数据，或通过 SEC 自动抓取公开财报数据。输出透明评分、分项解释、文本报告，以及可下载的标准化 JSON。</p>
+      </div>
+      <div class="hero-panel">
+        <div class="mode-switch">
+          <button type="button" class="mode active" data-source="local">本地文件 / 文本</button>
+          <button type="button" class="mode" data-source="sec">SEC 自动抓取</button>
+        </div>
+
+        <form id="local-form" class="form-stack">
+          <label class="field">
+            <span>本地文件</span>
+            <input id="local-file" type="file" accept=".json,.csv">
+          </label>
+          <label class="field">
+            <span>或直接粘贴 JSON / CSV</span>
+            <textarea id="local-content" rows="10" placeholder='例如 {"company_name": "...", "records": [...]} 或 CSV 文本'></textarea>
+          </label>
+        </form>
+
+        <form id="sec-form" class="form-stack hidden">
+          <label class="field">
+            <span>公司名称 / 股票代码</span>
+            <input id="sec-company" placeholder="例如 Apple、AAPL、Microsoft">
+          </label>
+          <label class="field">
+            <span>SEC User-Agent</span>
+            <input id="sec-user-agent" placeholder="例如 MyApp/1.0 you@example.com">
+          </label>
+          <p class="hint">建议使用包含联系方式的自定义 User-Agent。SEC 适配层会把公开字段尽量映射为可评分数据，并在结果中提示近似项。</p>
+        </form>
+
+        <div class="actions">
+          <button type="button" id="analyze-button">开始评估</button>
+          <button type="button" id="sample-button" class="secondary">载入示例数据</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="message" class="message hidden"></section>
+
+    <section id="empty-state" class="empty panel">
+      <h2>等待输入</h2>
+      <p>结果区会展示总评分、最终结论、四大核心分析维度、风险提示、完整文本报告，以及标准化 JSON 下载入口。</p>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="top-grid">
+        <article class="panel hero-metrics">
+          <div class="mini-label">Snapshot</div>
+          <h2 id="company-name">-</h2>
+          <p id="coverage-years" class="subline">-</p>
+          <div class="score-row">
+            <div class="score-card">
+              <div class="score-caption">总评分</div>
+              <div id="total-score" class="score-value">-</div>
+            </div>
+            <div id="conclusion-badge" class="conclusion-badge">-</div>
+          </div>
+          <div id="method-note-list" class="method-notes"></div>
+        </article>
+
+        <article class="panel export-card">
+          <div class="mini-label">Export</div>
+          <h3>导出结果</h3>
+          <p>标准化 JSON 可作为后续自动化研究输入，文本报告适合归档或人工复核。</p>
+          <div class="actions">
+            <button type="button" id="download-json" class="secondary">下载标准化 JSON</button>
+            <button type="button" id="download-report" class="secondary">下载文本报告</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="section-grid" class="section-grid"></div>
+
+      <div class="bottom-grid">
+        <article class="panel warning-card">
+          <div class="mini-label">Warnings</div>
+          <h3>风险提示与局限</h3>
+          <ul id="warning-list"></ul>
+        </article>
+
+        <article class="panel report-card">
+          <div class="mini-label">Report</div>
+          <h3>文本报告</h3>
+          <pre id="report-text" class="report-text"></pre>
+        </article>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

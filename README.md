@@ -28,7 +28,7 @@ buffett_investor_analyzer/
 ## CLI
 
 ```bash
-cd /home/akali/Codex/buffett_investor_analyzer
+cd /home/akali/codex/buffett_investor_analyzer
 python3 buffett_analyzer.py examples/buffett_sample.json
 python3 buffett_analyzer.py examples/buffett_sample.json --export-normalized examples/normalized.json
 python3 buffett_analyzer.py --sec-company AAPL --user-agent "MyApp/1.0 me@example.com"
@@ -37,7 +37,7 @@ python3 buffett_analyzer.py --sec-company AAPL --user-agent "MyApp/1.0 me@exampl
 ## Web
 
 ```bash
-cd /home/akali/Codex/buffett_investor_analyzer
+cd /home/akali/codex/buffett_investor_analyzer
 python3 web_app.py --host 127.0.0.1 --port 8001
 ```
 
@@ -48,7 +48,7 @@ python3 web_app.py --host 127.0.0.1 --port 8001
 桌面版现在使用原生 Qt 界面，直接调用分析引擎，不再嵌入网页，因此更适合 Linux 桌面环境下长期使用。
 
 ```bash
-cd /home/akali/Codex/buffett_investor_analyzer
+cd /home/akali/codex/buffett_investor_analyzer
 python3 -m pip install -r requirements-desktop.txt
 python3 desktop_app.py
 ```
@@ -63,7 +63,7 @@ python3 desktop_app.py
 ### 打包桌面可执行文件
 
 ```bash
-cd /home/akali/Codex/buffett_investor_analyzer
+cd /home/akali/codex/buffett_investor_analyzer
 python3 -m pip install -r requirements-desktop.txt
 pyinstaller buffett_investor_analyzer.spec
 ```
@@ -76,6 +76,6 @@ pyinstaller buffett_investor_analyzer.spec
 ## 测试
 
 ```bash
-cd /home/akali/Codex/buffett_investor_analyzer
+cd /home/akali/codex/buffett_investor_analyzer
 python3 -m unittest discover -s tests -v
 ```
